@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Whole Plate</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#F2F6EF; --surface:#FFFFFF; --fg:#13231A; --muted:#4D6355; --line:#D3DECF;
+  --accent:#B02A5B; --accent-fg:#FFFFFF;
+  --c-veg:#2F8A4F; --c-fruit:#E0572F; --c-grain:#D9A21B; --c-prot:#7A4A9E;
+  --on-seg:#FFFFFF;
+  --font-display:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;
+  --font-body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A13; --surface:#18271D; --fg:#EAF3E7; --muted:#A3B8A8; --line:#2B3E30;
+    --accent:#F06C9A; --accent-fg:#1A0A11;
+    --c-veg:#52B374; --c-fruit:#F0825C; --c-grain:#E8B73F; --c-prot:#B58AD6;
+    --on-seg:#0F1A13; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A13; --surface:#18271D; --fg:#EAF3E7; --muted:#A3B8A8; --line:#2B3E30;
+  --accent:#F06C9A; --accent-fg:#1A0A11;
+  --c-veg:#52B374; --c-fruit:#F0825C; --c-grain:#E8B73F; --c-prot:#B58AD6;
+  --on-seg:#0F1A13; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.6;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,6.5vw,5rem);font-weight:800}
+h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px}
+.logo{font-family:var(--font-display);font-weight:800;font-size:1.3rem;letter-spacing:-.02em}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-size:.95rem}
+nav a{color:var(--fg);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--accent)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding-block:32px 72px}
+.hero>*{min-width:0}
+.lede{font-size:1.2rem;color:var(--muted);max-width:34em;margin-top:24px}
+.cta{display:inline-block;margin-top:28px;background:var(--accent);color:var(--accent-fg);padding:14px 24px;border-radius:999px;font-weight:700;text-decoration:none}
+.cta:hover{filter:brightness(1.08)}
+.plate-box{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:20px 20px 24px}
+svg.plate{display:block;width:100%;max-width:380px;margin:0 auto;height:auto}
+.seg{cursor:pointer;stroke:var(--surface);stroke-width:4;transition:transform .2s ease,opacity .2s ease;transform-origin:200px 200px}
+.seg:hover{transform:scale(1.03)}
+.seg.dim{opacity:.35}
+.seg.on{transform:scale(1.05)}
+.seg:focus-visible{outline:none;stroke:var(--fg)}
+.plate-label{font-family:var(--font-display);font-weight:700;fill:var(--on-seg);font-size:22px;pointer-events:none}
+.plate-hub{fill:var(--surface)}
+.hub-text{font-family:var(--font-display);font-weight:800;fill:var(--fg);font-size:24px}
+.hub-sub{font-family:var(--font-body);fill:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chip{font:inherit;font-size:.9rem;font-weight:500;color:var(--fg);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chip[aria-pressed="true"]{border-color:var(--fg);background:var(--bg)}
+.detail{margin-top:16px;padding:16px 18px;border-radius:16px;background:var(--bg);min-height:9.5em}
+.detail h3{margin-bottom:6px}
+.detail p{color:var(--muted);font-size:.98rem}
+.detail .eg{margin-top:8px;color:var(--fg);font-size:.95rem}
+
+/* sections */
+section{padding-block:72px;border-top:1px solid var(--line)}
+.head{display:grid;gap:12px;max-width:40em;margin-bottom:40px}
+.head p{color:var(--muted)}
+
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.num{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.num b{font-family:var(--font-display);font-weight:800;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.num b small{font-size:.45em;font-weight:700;letter-spacing:0;margin-left:4px;color:var(--muted)}
+.num span{color:var(--muted);font-size:.95rem}
+.num:nth-child(1) b{color:var(--c-veg)}
+.num:nth-child(2) b{color:var(--accent)}
+.num:nth-child(3) b{color:var(--c-fruit)}
+.num:nth-child(4) b{color:var(--c-prot)}
+.src{margin-top:20px;font-size:.88rem;color:var(--muted)}
+
+.swaps{display:grid;gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface)}
+.swap{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;gap:12px;padding:18px 24px;border-top:1px solid var(--line)}
+.swap:first-child{border-top:0}
+.swap>*{min-width:0}
+.swap .from{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--accent)}
+.swap .arr{color:var(--accent);font-weight:700;text-align:center}
+.swap .to{font-weight:700}
+.swap .why{grid-column:1/-1;font-size:.9rem;color:var(--muted);margin-top:-6px}
+
+.myths{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 24px;min-width:0}
+summary{cursor:pointer;font-family:var(--font-display);font-weight:700;font-size:1.2rem;line-height:1.25;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:1.5rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:12px;color:var(--muted);font-size:.98rem}
+.tag{display:inline-block;font-family:var(--font-body);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+
+.check{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
+.check>*{min-width:0}
+.prog{margin-top:24px}
+.track{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--c-veg);border-radius:99px;transition:width .3s ease}
+.prog p{margin-top:8px;font-weight:700;font-variant-numeric:tabular-nums}
+.list{display:grid;gap:10px}
+.list label{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;cursor:pointer}
+.list input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--c-veg);flex:none}
+.list label span{display:block;font-weight:700}
+.list label small{display:block;color:var(--muted);font-size:.92rem;font-weight:400}
+.list input:checked+div span{text-decoration:line-through;text-decoration-color:var(--c-veg)}
+.reset{font:inherit;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0;margin-top:12px}
+
+footer{border-top:1px solid var(--line);padding-block:40px 56px;color:var(--muted);font-size:.9rem}
+footer p+p{margin-top:8px}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:32px;padding-block:16px 48px}
+  .nums{grid-template-columns:repeat(2,1fr)}
+  .myths,.check{grid-template-columns:1fr}
+  .check{gap:32px}
+  section{padding-block:48px}
+}
+@media (max-width:480px){
+  .nums{grid-template-columns:1fr}
+  .swap{grid-template-columns:1fr;gap:4px}
+  .swap .arr{display:none}
+  .swap .to::before{content:"Try: ";color:var(--accent)}
+  nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap bar">
+  <div class="logo">The Whole<span>Plate</span></div>
+  <nav aria-label="Sections"><a href="#numbers">Numbers</a><a href="#swaps">Swaps</a><a href="#myths">Myths</a><a href="#today">Today</a></nav>
+</header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <p class="eyebrow">Healthy food awareness</p>
+    <h1 style="margin-top:14px">Half your plate should be plants.</h1>
+    <p class="lede">You do not need a diet. You need a plate with more vegetables and fruit, whole grains instead of refined ones, a good protein, and less salt, sugar and fried food. Tap the plate to see what goes where.</p>
+    <a class="cta" href="#today">Start with today's five</a>
+  </div>
+
+  <div class="plate-box">
+    <svg class="plate" id="plate" viewBox="0 0 400 400" role="group" aria-label="A balanced plate divided into vegetables, fruit, whole grains and protein"></svg>
+    <div class="chips" id="chips"></div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </div>
+</div>
+
+<section id="numbers"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Four numbers worth remembering</p>
+    <h2>Simple limits and targets from the World Health Organization.</h2>
+    <p>These are daily figures for healthy adults. They are easier to follow than any rule about "good" and "bad" foods.</p>
+  </div>
+  <div class="nums">
+    <div class="num"><b>400<small>g</small></b><span>of vegetables and fruit at least, every day. About five handfuls. Potatoes and cassava do not count.</span></div>
+    <div class="num"><b>5<small>g</small></b><span>of salt at most, roughly one level teaspoon. Pickles, papad, namkeen and instant noodles add up fast.</span></div>
+    <div class="num"><b>&lt;10<small>%</small></b><span>of your energy from free sugars. Under 5% gives extra benefit. Free sugars include sugar, jaggery, honey and juice.</span></div>
+    <div class="num"><b>&lt;30<small>%</small></b><span>of your energy from total fat, with most of it from unsaturated sources like nuts, seeds and plant oils.</span></div>
+  </div>
+  <p class="src">Source: WHO fact sheet, "Healthy diet".</p>
+</div></section>
+
+<section id="swaps"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Small swaps</p>
+    <h2>Change one thing at a time.</h2>
+    <p>Pick the swap that is easiest on your own plate. One change you keep beats ten you drop by Friday.</p>
+  </div>
+  <div class="swaps">
+    <div class="swap"><div class="from">Packaged fruit juice</div><div class="arr" aria-hidden="true">→</div><div class="to">A whole guava, orange or apple</div><div class="why">Whole fruit keeps its fibre and is harder to overeat.</div></div>
+    <div class="swap"><div class="from">Maida naan or white bread</div><div class="arr" aria-hidden="true">→</div><div class="to">Whole wheat, jowar or bajra roti</div><div class="why">Whole grains keep the bran and germ, so you stay full for longer.</div></div>
+    <div class="swap"><div class="from">Deep-fried evening snack</div><div class="arr" aria-hidden="true">→</div><div class="to">Roasted chana, sprouts or a handful of nuts</div><div class="why">More protein and fibre, far less fat.</div></div>
+    <div class="swap"><div class="from">Sugary soft drink</div><div class="arr" aria-hidden="true">→</div><div class="to">Water, nimbu pani without sugar, or chaas</div><div class="why">Drinks are the easiest place to cut free sugars without feeling hungry.</div></div>
+    <div class="swap"><div class="from">Extra salt at the table</div><div class="arr" aria-hidden="true">→</div><div class="to">Lemon, roasted jeera, mint or chilli</div><div class="why">Your taste adjusts to less salt within a few weeks.</div></div>
+  </div>
+</div></section>
+
+<section id="myths"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Myth check</p>
+    <h2>Four things people get wrong.</h2>
+  </div>
+  <div class="myths">
+    <details><summary><span><span class="tag">Myth</span><br>"Healthy food is expensive."</span></summary><p>Seasonal vegetables, dals, chana, rajma, eggs, curd and millets are among the cheapest foods in most markets. The costly part is usually packaged "health" products, which you can skip.</p></details>
+    <details><summary><span><span class="tag">Myth</span><br>"All fat is bad for you."</span></summary><p>Your body needs fat. The goal is to keep total fat moderate and choose mostly unsaturated sources such as groundnuts, mustard or sunflower oil, nuts and seeds, while limiting saturated and trans fat.</p></details>
+    <details><summary><span><span class="tag">Myth</span><br>"Skipping meals helps you stay healthy."</span></summary><p>Long gaps often lead to overeating later and reaching for whatever is quick and processed. Regular meals built around vegetables, grains and protein are easier to sustain.</p></details>
+    <details><summary><span><span class="tag">Myth</span><br>"If it says 'natural' or 'multigrain', it is healthy."</span></summary><p>Those words are marketing, not nutrition. Read the ingredients list. If the first ingredient is refined flour or sugar, the product is not wholegrain, whatever the front of the pack says.</p></details>
+  </div>
+</div></section>
+
+<section id="today"><div class="wrap check">
+  <div>
+    <p class="eyebrow">Your day</p>
+    <h2 style="margin-top:12px">Five habits for today.</h2>
+    <p style="color:var(--muted);margin-top:16px">Tick them off as the day goes. Your ticks stay in this browser and reset when you press the button.</p>
+    <div class="prog">
+      <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="track"><div class="fill" id="fill"></div></div>
+      <p id="count">0 of 5 done</p>
+    </div>
+    <button class="reset" id="reset" type="button">Clear today's ticks</button>
+  </div>
+  <div class="list" id="list"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>This page is general nutrition awareness, not medical advice. If you have a health condition, are pregnant, or are feeding a child, ask a doctor or registered dietitian about your own needs.</p>
+  <p>Figures from the World Health Organization, "Healthy diet" fact sheet. Food examples are common in Indian kitchens and can be swapped for what grows near you.</p>
+</div></footer>
+
+<script>
+(function(){
+  var segs=[
+    {id:'veg',name:'Vegetables',pct:30,col:'--c-veg',text:'The biggest part of the plate. Aim for different colours through the week, and include leafy greens often.',eg:'Palak, methi, bhindi, lauki, cabbage, carrot, tomato, brinjal'},
+    {id:'fruit',name:'Fruit',pct:20,col:'--c-fruit',text:'Eat it whole instead of drinking it. Seasonal fruit is cheaper and tastes better.',eg:'Guava, papaya, orange, banana, apple, pomegranate, amla'},
+    {id:'grain',name:'Whole grains',pct:25,col:'--c-grain',text:'Choose grains that still have their bran. They give steady energy and fibre.',eg:'Whole wheat roti, jowar, bajra, ragi, brown rice, oats, dalia'},
+    {id:'prot',name:'Protein',pct:25,col:'--c-prot',text:'Mix plant and animal sources. Pulses and legumes are an inexpensive staple. Go easy on processed meat.',eg:'Dal, chana, rajma, sprouts, curd, paneer, eggs, fish, nuts'}
+  ];
+  var svg=document.getElementById('plate'),chips=document.getElementById('chips'),detail=document.getElementById('detail');
+  var NS='http://www.w3.org/2000/svg',cx=200,cy=200,R=185,r=72;
+  function pt(rad,a){return [cx+rad*Math.cos(a),cy+rad*Math.sin(a)]}
+  var start=-Math.PI/2,els={};
+  segs.forEach(function(s){
+    var sweep=s.pct/100*Math.PI*2,end=start+sweep,large=sweep>Math.PI?1:0;
+    var p1=pt(R,start),p2=pt(R,end),p3=pt(r,end),p4=pt(r,start);
+    var d='M'+p1+' A'+R+' '+R+' 0 '+large+' 1 '+p2+' L'+p3+' A'+r+' '+r+' 0 '+large+' 0 '+p4+' Z';
+    var path=document.createElementNS(NS,'path');
+    path.setAttribute('d',d);path.setAttribute('class','seg');path.setAttribute('fill','var('+s.col+')');
+    path.setAttribute('tabindex','0');path.setAttribute('role','button');
+    path.setAttribute('aria-label',s.name+', '+s.pct+' percent of the plate');
+    path.addEventListener('click',function(){pick(s.id)});
+    path.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(s.id)}});
+    svg.appendChild(path);els[s.id]=path;
+    var mid=start+sweep/2,lp=pt((R+r)/2,mid);
+    var t=document.createElementNS(NS,'text');
+    t.setAttribute('x',lp[0]);t.setAttribute('y',lp[1]+7);t.setAttribute('text-anchor','middle');t.setAttribute('class','plate-label');
+    t.textContent=s.pct+'%';svg.appendChild(t);
+    var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed','false');
+    b.innerHTML='<i style="background:var('+s.col+')"></i>'+s.name;
+    b.addEventListener('click',function(){pick(s.id)});
+    chips.appendChild(b);s.chip=b;
+    start=end;
+  });
+  var hub=document.createElementNS(NS,'circle');
+  hub.setAttribute('cx',cx);hub.setAttribute('cy',cy);hub.setAttribute('r',r-4);hub.setAttribute('class','plate-hub');svg.appendChild(hub);
+  var h1=document.createElementNS(NS,'text');h1.setAttribute('x',cx);h1.setAttribute('y',cy+2);h1.setAttribute('text-anchor','middle');h1.setAttribute('class','hub-text');h1.textContent='50%';svg.appendChild(h1);
+  var h2=document.createElementNS(NS,'text');h2.setAttribute('x',cx);h2.setAttribute('y',cy+24);h2.setAttribute('text-anchor','middle');h2.setAttribute('class','hub-sub');h2.textContent='veg + fruit';svg.appendChild(h2);
+
+  function pick(id){
+    var s=segs.filter(function(x){return x.id===id})[0];
+    segs.forEach(function(x){
+      els[x.id].classList.toggle('on',x.id===id);
+      els[x.id].classList.toggle('dim',x.id!==id);
+      x.chip.setAttribute('aria-pressed',x.id===id?'true':'false');
+    });
+    detail.innerHTML='<h3 style="color:var('+s.col+')">'+s.name+' · '+s.pct+'% of the plate</h3><p>'+s.text+'</p><p class="eg"><b>Try:</b> '+s.eg+'</p>';
+  }
+  pick('veg');
+
+  // daily checklist
+  var items=[
+    ['Vegetables at two meals','Fill half the plate at lunch and at dinner.'],
+    ['A fruit, eaten whole','Not juice. Fibre is part of the point.'],
+    ['One whole grain','Roti, millet, brown rice or oats instead of a refined version.'],
+    ['Water instead of a sweet drink','Skip the soft drink, packaged juice or extra sugar in chai.'],
+    ['A pulse, legume or egg','Dal, chana, rajma, sprouts or an egg for protein.']
+  ];
+  var KEY='wholeplate-'+new Date().toISOString().slice(0,10);
+  var saved=[];
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+  var list=document.getElementById('list'),fill=document.getElementById('fill'),count=document.getElementById('count'),track=document.getElementById('track');
+  items.forEach(function(it,i){
+    var l=document.createElement('label');
+    l.innerHTML='<input type="checkbox" id="h'+i+'"><div><span>'+it[0]+'</span><small>'+it[1]+'</small></div>';
+    var cb=l.querySelector('input');cb.checked=saved.indexOf(i)>-1;
+    cb.addEventListener('change',update);list.appendChild(l);
+  });
+  function update(){
+    var on=[];items.forEach(function(_,i){if(document.getElementById('h'+i).checked)on.push(i)});
+    fill.style.width=(on.length/items.length*100)+'%';
+    count.textContent=on.length+' of '+items.length+' done'+(on.length===items.length?'. Well done.':'');
+    track.setAttribute('aria-valuenow',on.length);
+    try{localStorage.setItem(KEY,JSON.stringify(on))}catch(e){}
+  }
+  document.getElementById('reset').addEventListener('click',function(){
+    items.forEach(function(_,i){document.getElementById('h'+i).checked=false});update();
+  });
+  update();
+})();
+</script>
+</body>
+</html>
